@@ -14,3 +14,4 @@ L’impianto è simulato tramite un singolo PLC Siemens.
 *	PLC Siemens (implementazioni future)
 
 ## Architettura
+![Architettura](https://github.com/PManlio/industrialinformaticsproj/blob/master/png/Architettura.png)
