@@ -115,3 +115,5 @@ Una volta fatto questo, le informazioni verranno raccolte in un array, convertit
 Il file __client.ejs__ verrà quindi inoltrato all'utente, che vedrà i dati raccolti in una tabella.
 
 L'immagine sottostante rappresenta il workflow tipico della webapp.
+
+![Workflow](https://github.com/PManlio/industrialinformaticsproj/blob/master/png/graficoWorkflow.png)
