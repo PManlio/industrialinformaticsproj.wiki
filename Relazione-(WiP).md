@@ -21,5 +21,43 @@ L'applicativo è costituito da tre macro componenti di cui:
 * Database MongoDB 
 
 ### Server-OPCUA
-Il compito del server è di produrre feed meteo tramite chiamate API alla piattaforma openweather.org. Tali feed sono gestiti tramite funzioni asincrone per l'estrazione dei valori da passare ai nodeVariable precedentemente definiti. Per ogni città si è deciso di definire un ObjectNode con reference "OrganizedBy" rispetto ad un Object "Cities" e si è costruito per ognuno di questi il proprio set di variabili.
-Durante la realizzazione del Server si è posta particolare attenzione sull'instaurazione di una connessione sicura col client, in particolare sono stati definiti i parametri "userManager", per la gestione del login da parte del client tramite username e password, e "certificateManager" per quanto riguarda i certificati di sicurezza. 
+Il compito del server è di produrre feed meteo tramite chiamate API alla piattaforma openweather.org. Le chiamate API sono state implementate  in maniera asincrona nel file utility.js, successivamente importato nel file applicativo principale (secure_server.js).
+```
+let getCityWeather = async (city) => {
+    let result = await new Promise((resolve) => {
+        unirest.get(
+            `http://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${key}`
+            )
+            .end(
+                (response) => resolve(response)
+            );
+    });
+    if (result.status !== 200) {
+        throw new Error("API error");
+    }
+    return result.body;
+}
+```
+Una volta effettuata la chiamata si è proceduto al parsing dei valori di nostro interesse tramite la funzione "extractUsefulData".
+
+Per ogni città si è deciso di definire un ObjectNode con reference "OrganizedBy" rispetto ad un Object "Cities" e si è costruito per ognuno di questi il proprio set di variabili.
+
+
+Durante la realizzazione del Server si è posta particolare attenzione sull'instaurazione di una connessione sicura col client, in particolare sono stati definiti i parametri "userManager", per la gestione del login da parte del client tramite username e password, e "certificateManager" per quanto riguarda i certificati di sicurezza:
+
+```
+let userManager = {
+  isValidUserAsync: (userName, password, callback) => {
+    query.findUser(userName, password)
+    .then((user) => {
+      callback(null, user);
+    })
+[...]
+
+const certificateManager = new opcua.OPCUACertificateManager({
+  automaticallyAcceptUnknownCertificate: true,
+  rootFolder: path.join("./", "certificate"),
+});
+```
+
+### Client-OPCUA
