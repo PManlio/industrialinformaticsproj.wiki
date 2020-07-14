@@ -40,7 +40,7 @@ let getCityWeather = async (city) => {
 ```
 Una volta effettuata la chiamata si è proceduto al parsing dei valori di nostro interesse tramite la funzione "extractUsefulData".
 
-Per ogni città si è deciso di definire un ObjectNode con reference "OrganizedBy" rispetto ad un Object "Cities" e si è costruito per ognuno di questi il proprio set di variabili.
+Per ogni città si è deciso di definire un ObjectNode con reference "OrganizedBy" rispetto ad un Object "Cities" e si è costruito per ognuno di questi il proprio set di variabili. Il programma è stato realizzato in un'ottica scalabile in base al numero di città di interesse, andando a leggere tali città da un array definito in un file esterno modificabile dall'utente. 
 
 
 Durante la realizzazione del Server si è posta particolare attenzione sull'instaurazione di una connessione sicura col client, in particolare sono stati definiti i parametri "userManager", per la gestione del login da parte del client tramite username e password, e "certificateManager" per quanto riguarda i certificati di sicurezza:
