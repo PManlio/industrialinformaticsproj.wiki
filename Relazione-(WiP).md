@@ -67,4 +67,45 @@ const certificateManager = new opcua.OPCUACertificateManager({
 ```
 In quest'ultimo blocco, invece, viene specificato un ulteriore parametro per lo stabilimento di una connessione sicura. L'approccio per una connessione sicura concordato per il progetto consisteva nell'autenticazione via username e password. Altro approccio definito dallo standard prevede l'utilizzo di una coppia Certificate-privateKey ma, dato che quest'ultimo approccio non è stato da noi utilizzato, è stato comunque necessario specificare di accettare qualsiasi certificato. 
 
-### Node.js, Express e Client-OPCUA
+### Node.js, Express.js e Client OPC-UA
+Express è un framework per applicazioni web Node.js che fornisce funzionalità per lo sviluppo di applicazioni web, in particolare server.
+Il __server Express__ sviluppato utilizza metodi RESTful quali GET e POST.
+
+Il codice è visualizzabile nel file ```index.js```:
+
+```javascript
+const endpointUrl = "opc.tcp://localhost:5000/UA/IndustrialInformaticsServer";
+const securityMode = coerceMessageSecurityMode(1);
+
+const connectionOption = {
+    securityMode,
+    endpoint_must_exist: false,
+    keepSessionAlive: true,
+}
+```
+In questo primo blocco di codice vengono definiti alcuni parametri come:
+- l'endpointUrl, ossia la porta del container in cui troviamo in ascolto il server OPC-UA: si ricorda che, dato che questa webapp Express è in esecuzione sullo stesso container del server OPC-UA, per il client OPC-UA l'host dell'endpoint sarà composto da localhost + porta del server OPC-UA;
+- la securityMode settata col valore **1** indica l'utilizzo di autorizzazione con coppia Username e Password;
+- ```keepSessionAlive: true``` si occuperà di tenere viva la sessione per un minuto (valore di default). Durante questo minuto è possibile aggiornare la pagina html per ottenere eventuali nuovi valori.
+
+```javascript
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname + '/index.html'));
+});
+```
+In questa prima GET, ciò che viene restituito dal __server Express__ è la landing page, definita nella stessa directory come ```index.html```.
+
+```javascript
+app.post('/', (req, res) => {
+
+    let userIdentity = {
+        userName: req.body.username,
+        password: req.body.password
+    };
+[...]
+    client.createSession(userIdentity, async (err, session) => {...}
+```
+Questa POST contiene i vari metodi che ci portano dal creare una sessione col server fino al rendering delle informazioni ottenute dal server OPC-UA all'interno della tabella.
+
+```javascript
+```
