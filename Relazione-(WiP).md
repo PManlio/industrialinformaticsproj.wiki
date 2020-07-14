@@ -13,6 +13,7 @@ Per l'estrazione di questi dati si è deciso di utilizzare API messe a disposizi
 
 ## Architettura
 ![Architettura](https://github.com/PManlio/industrialinformaticsproj/blob/master/png/Architettura.png)
+Il server è racchiuso all'interno di un container Azure. Nello stesso container, è racchiuso un server scritto in Node.js che tramite Express.js si occupa di tre funzioni: la prima è esporre una landing page in cui troviamo un form per inserire delle credenziali; la seconda, al click del tasto __Sign In__, si occupa di inoltrare le credenziali inserite nel form al client OPC-UA che tenterà di stabilire una connessione con server OPC-UA in esecuzione nello stesso container; la terza, nel caso in cui le credenziali siano corrette, esporre una view in formato ```.ejs``` contenente una tabella in cui vengono caricate le informazioni ottenute dal client.
 
 ## Descrizione
 L'applicativo è costituito da tre macro componenti di cui:
@@ -65,4 +66,4 @@ const certificateManager = new opcua.OPCUACertificateManager({
 ```
 In quest'ultimo blocco, invece, viene specificato un ulteriore parametro per lo stabilimento di una connessione sicura. L'approccio per una connessione sicura concordato per il progetto consisteva nell'autenticazione via username e password. Altro approccio definito dallo standard prevede l'utilizzo di una coppia Certificate-privateKey ma, dato che quest'ultimo approccio non è stato da noi utilizzato, è stato comunque necessario specificare di accettare qualsiasi certificato. 
 
-### Client-OPCUA
+### Node.js, Express e Client-OPCUA
