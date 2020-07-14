@@ -106,6 +106,12 @@ app.post('/', (req, res) => {
     client.createSession(userIdentity, async (err, session) => {...}
 ```
 Questa POST contiene i vari metodi che ci portano dal creare una sessione col server fino al rendering delle informazioni ottenute dal server OPC-UA all'interno della tabella.
+La userIdentity verrà recuperata dai campi del form che scatenano la post; questi verranno passati al metodo del client OPC-UA che si occuperà di creare la sessione col server OPC-UA.
 
-```javascript
-```
+Dopo aver effettuato i suoi controlli di autenticazione, il server OPC-UA, in caso affermativo, permetterà al client di effettuare la browse per ogni città e di leggere i valori delle variabili di ciascun ObjectNode.
+
+Una volta fatto questo, le informazioni verranno raccolte in un array, convertite in formato JSON e inoltrate al file __client.ejs__ che effettuerà il render di queste informazioni tramite il __view engine__ **ejs**, importato da Express.
+
+Il file __client.ejs__ verrà quindi inoltrato all'utente, che vedrà i dati raccolti in una tabella.
+
+L'immagine sottostante rappresenta il workflow tipico della webapp.
