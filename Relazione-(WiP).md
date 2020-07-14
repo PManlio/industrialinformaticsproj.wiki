@@ -22,7 +22,7 @@ L'applicativo è costituito da tre macro componenti di cui:
 
 ### Server-OPCUA
 Il compito del server è di produrre feed meteo tramite chiamate API alla piattaforma openweather.org. Le chiamate API sono state implementate  in maniera asincrona nel file utility.js, successivamente importato nel file applicativo principale (secure_server.js).
-```
+```javascript
 let getCityWeather = async (city) => {
     let result = await new Promise((resolve) => {
         unirest.get(
@@ -40,20 +40,24 @@ let getCityWeather = async (city) => {
 ```
 Una volta effettuata la chiamata si è proceduto al parsing dei valori di nostro interesse tramite la funzione "extractUsefulData".
 
-Per ogni città si è deciso di definire un ObjectNode con reference "OrganizedBy" rispetto ad un Object "Cities" e si è costruito per ognuno di questi il proprio set di variabili. Il programma è stato realizzato in un'ottica scalabile in base al numero di città di interesse, andando a leggere tali città da un array definito in un file javascript situato nella cartella _utility_, modificabile dai programmatori. In un'ottica di migliorie e aggiunte future, si potrebbe pensare anche di definire un file testuale che viene letto a runtime per permettere ad eventuali utenti di aggiungere e/o rimuovere città in base alle loro esigenze, senza toccare una linea di codice.
+Per ogni città si è deciso di definire un ObjectNode con reference "OrganizedBy" rispetto ad un Object "Cities" e si è costruito per ognuno di questi il proprio set di variabili. Il programma è stato realizzato in un'ottica scalabile in base al numero di città di interesse, andando a leggere tali città da un array definito in un file javascript situato nella cartella _utility_, modificabile dai programmatori. Seguendo l'idea dell'apporto di migliorie e aggiunte future, si potrebbe pensare anche di definire un file testuale che viene letto a runtime per permettere ad eventuali utenti di aggiungere e/o rimuovere città in base alle loro esigenze, senza toccare una linea di codice.
 
 
 Durante la realizzazione del Server si è posta particolare attenzione sull'instaurazione di una connessione sicura col client, in particolare sono stati definiti i parametri "userManager", per la gestione del login da parte del client tramite username e password, e "certificateManager" per quanto riguarda i certificati di sicurezza:
 
-```
+```javascript
 let userManager = {
   isValidUserAsync: (userName, password, callback) => {
     query.findUser(userName, password)
     .then((user) => {
       callback(null, user);
     })
-[...]
+```
+Dal blocco di codice soprastante, si evince come venga effettuata una query per controllare se l'username e la password inserite siano presenti nel database Atlas MongoDB remoto. La funzione ```findUser``` è definita nella cartella __autenticazione__, in cui è contenuto pure il file __db.js__ che contiene le credenziali per permettere la connessione col database.
+Se le credenziali inserite sono contenute nel database, viene dato il permesso di accedere al server OPC-UA e monitorare i dati da esso fornito.
+In particolare, tramite il campo ```allowAnonymous: false``` all'interno dei parametri di connessione, è esplicitamente indicato che le connessioni anonime - ossia senza username e password - non sono consentite.
 
+```javascript
 const certificateManager = new opcua.OPCUACertificateManager({
   automaticallyAcceptUnknownCertificate: true,
   rootFolder: path.join("./", "certificate"),
