@@ -1,6 +1,7 @@
 ## Introduzione
 Si vuole realizzare un applicativo web per il monitoraggio di alcuni dati meteo prodotti da un server OPC-UA in esecuzione su cloud Azure. 
-Per l'estrazione di questi dati si è deciso di utilizzare API messe a disposizione dal sito openweathermap.org, in particolare si è tenuto conto di:
+Per l'estrazione di questi dati si è deciso di utilizzare API messe a disposizione dal sito openweathermap.org.
+In particolare si è tenuto conto di:
 * Temperatura
 * Umidità
 * Pressione
