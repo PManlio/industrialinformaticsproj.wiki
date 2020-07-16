@@ -66,7 +66,7 @@ const certificateManager = new opcua.OPCUACertificateManager({
   rootFolder: path.join("./", "certificate"),
 });
 ```
-In quest'ultimo blocco, invece, viene specificato un ulteriore parametro per lo stabilimento di una connessione sicura. L'approccio per una connessione sicura concordato per il progetto consisteva nell'autenticazione via username e password. Altro approccio definito dallo standard prevede l'utilizzo di una coppia Certificate-privateKey ma, dato che quest'ultimo approccio non è stato da noi utilizzato, è stato comunque necessario specificare di accettare qualsiasi certificato. 
+In quest'ultimo blocco, invece, viene specificato un ulteriore parametro per la gestione dei certificati da parte del server. Il parametro ```automaticallyAcceptUnknownCertificate``` posto a ```true``` sta ad indicare che il server accetterà automaticamente i certificati forniti dai client OPC-UA.
 
 ### Node.js, Express.js e Client OPC-UA
 Express è un framework per applicazioni web Node.js che fornisce funzionalità per lo sviluppo di applicazioni web, in particolare server.
